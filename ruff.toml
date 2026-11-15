@@ -1,0 +1,3 @@
+# pytest is only used by skip markers in some files
+[lint.per-file-ignores]
+"tests/*" = ["F401"]

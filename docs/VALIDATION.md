@@ -22,7 +22,7 @@ Majority class, then logistic regression and a CART tree.
 
 ## Success criteria
 
-Lift in the top 20% is above 1.0 and the final model's CV PR-AUC beats logistic regression, or the README says it does not.
+The final model beats logistic regression on CV PR-AUC and reaches at least 2.0x lift in the top 20%. If it doesn't, the README will say so.
 
 ## Common mistakes
 

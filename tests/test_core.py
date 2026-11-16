@@ -3,10 +3,9 @@ import pandas as pd
 import pytest
 
 from src.evaluate import lift_at_k
-from src.features import clean
+from src.features import clean, split
 
 
-@pytest.mark.skip(reason="Enable in Phase 1: features.clean")
 def test_clean_drops_id_and_handles_blank_total_charges():
     raw = pd.DataFrame({"customerID": ["a", "b"], "TotalCharges": [" ", "10.5"],
                         "Churn": ["No", "Yes"]})
@@ -20,3 +19,12 @@ def test_clean_drops_id_and_handles_blank_total_charges():
 def test_lift_of_a_perfect_ranking():
     y = np.array([1, 1, 0, 0, 0, 0, 0, 0, 0, 0])
     assert lift_at_k(y, np.arange(10, 0, -1), k=0.2) == pytest.approx(5.0)
+
+
+def test_split_is_stratified_disjoint_and_repeatable():
+    df = pd.DataFrame({"Churn": ["Yes"] * 20 + ["No"] * 80})
+    train, test = split(df)
+    assert len(test) == 20
+    assert (test["Churn"] == "Yes").sum() == 4
+    assert not set(train.index) & set(test.index)
+    assert split(df)[1].index.equals(test.index)

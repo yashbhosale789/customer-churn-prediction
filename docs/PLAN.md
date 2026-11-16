@@ -22,10 +22,10 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 **Concept:** Exploratory analysis  
 **Files:** `notebooks/01_eda.ipynb`, `src/features.py`
 
-- [ ] First, split off the 20% test set and do not look at it again.
-- [ ] Report the churn rate.
-- [ ] Find the blank `TotalCharges` rows and decide how to fill them.
-- [ ] Plot churn against tenure and contract type.
+- [x] First, split off the 20% test set and do not look at it again.
+- [x] Report the churn rate.
+- [x] Find the blank `TotalCharges` rows and decide how to fill them.
+- [x] Plot churn against tenure and contract type.
 
 **Done when:** `clean` test passes and three findings are written in LEARNING_NOTES.md.  
 **Watch for:** `customerID` used as a feature.

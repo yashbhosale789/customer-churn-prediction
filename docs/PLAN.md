@@ -35,9 +35,9 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 **Concept:** Dumb baseline and simple models  
 **Files:** `notebooks/02_baseline.ipynb`
 
-- [ ] Score the majority class.
-- [ ] Fit logistic regression in a Pipeline.
-- [ ] Fit a CART decision tree.
+- [x] Score the majority class.
+- [x] Fit logistic regression in a Pipeline.
+- [x] Fit a CART decision tree.
 
 **Done when:** Three rows with CV PR-AUC in EXPERIMENTS.md.  
 **Watch for:** Accuracy as the headline metric.

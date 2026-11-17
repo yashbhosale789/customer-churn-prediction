@@ -12,6 +12,10 @@ Training set only (5,634 rows).
 
 ## Phase 2: Dumb baseline and simple models
 
+1. The majority class scores 73.5% accuracy but only 0.265 PR-AUC, which is the churn rate. Accuracy hides that it finds no churners.
+2. Logistic regression (0.662) beats the tree (0.618), so it is the model to beat. The tree was not tuned.
+3. Scaling and encoding sit inside the Pipeline, so each fold learns them from its own training part only.
+
 ## Phase 3: Class weights vs SMOTE
 
 ## Phase 4: Gradient boosting and early stopping

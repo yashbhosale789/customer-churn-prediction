@@ -2,7 +2,7 @@
 
 > **Result (placeholder, not measured yet):** Top 20% by risk captures X% of churners (Y x lift).
 
-Status: setup done, EDA next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
+Status: baselines done, class imbalance next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
 
 ## Business framing
 
@@ -18,9 +18,9 @@ The final model beats logistic regression on CV PR-AUC and reaches at least 2.0x
 
 | Model or method | Main metric | Lift over baseline |
 |---|---|---|
-| Majority class (baseline) | TBD | - |
-| Logistic regression | TBD | TBD |
-| CART tree | TBD | TBD |
+| Majority class (baseline) | CV PR-AUC 0.265 | - |
+| Logistic regression | CV PR-AUC 0.662 | TBD |
+| CART tree | CV PR-AUC 0.618 | TBD |
 | Final | TBD | TBD |
 
 Figures go here from `reports/figures/`.

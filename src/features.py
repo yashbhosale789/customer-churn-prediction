@@ -1,7 +1,9 @@
 """Cleaning and features for Telco churn."""
 
 import pandas as pd
+from sklearn.compose import ColumnTransformer, make_column_selector
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
@@ -16,3 +18,12 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
 def split(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Stratified 80/20 train/test split. Every phase must use this one."""
     return train_test_split(df, test_size=0.2, stratify=df["Churn"], random_state=42)
+
+
+def preprocessor() -> ColumnTransformer:
+    """Scale numbers, one-hot the rest. Put inside a Pipeline so each CV fold fits its own."""
+    numbers = make_column_selector(dtype_include="number")
+    return ColumnTransformer(
+        [("num", StandardScaler(), numbers)],
+        remainder=OneHotEncoder(handle_unknown="ignore"),
+    )

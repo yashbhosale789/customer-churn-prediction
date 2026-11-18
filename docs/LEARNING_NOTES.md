@@ -18,6 +18,10 @@ Training set only (5,634 rows).
 
 ## Phase 3: Class weights vs SMOTE
 
+1. Neither method improved ranking: PR-AUC stayed at about 0.66.
+2. Both raised recall at 0.5 from 0.54 to about 0.80 and lowered precision from 0.65 to about 0.52. Lowering the threshold makes the same kind of trade.
+3. Both made the Brier score worse, so the predicted probabilities are less trustworthy. That matters for the cost calculation in Phase 6.
+
 ## Phase 4: Gradient boosting and early stopping
 
 ## Phase 5: PR curves, lift, gain, calibration

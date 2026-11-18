@@ -2,7 +2,7 @@
 
 > **Result (placeholder, not measured yet):** Top 20% by risk captures X% of churners (Y x lift).
 
-Status: baselines done, class imbalance next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
+Status: imbalance comparison done, LightGBM next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
 
 ## Business framing
 

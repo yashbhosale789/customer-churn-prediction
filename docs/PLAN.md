@@ -47,9 +47,9 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 **Concept:** Class weights vs SMOTE  
 **Files:** `notebooks/03_modeling.ipynb`
 
-- [ ] Fit with class weights.
-- [ ] Fit with SMOTE inside an `imblearn` Pipeline.
-- [ ] Compare on the same folds.
+- [x] Fit with class weights.
+- [x] Fit with SMOTE inside an `imblearn` Pipeline.
+- [x] Compare on the same folds.
 
 **Done when:** Comparison logged and a choice recorded in DECISIONS.md.  
 **Watch for:** SMOTE before the split.

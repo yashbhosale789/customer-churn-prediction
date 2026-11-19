@@ -4,6 +4,7 @@ import pytest
 
 from src.evaluate import lift_at_k
 from src.features import clean, split
+from src.train import cv_lgbm
 
 
 def test_clean_drops_id_and_handles_blank_total_charges():
@@ -28,3 +29,10 @@ def test_split_is_stratified_disjoint_and_repeatable():
     assert (test["Churn"] == "Yes").sum() == 4
     assert not set(train.index) & set(test.index)
     assert split(df)[1].index.equals(test.index)
+
+
+def test_cv_lgbm_learns_an_obvious_signal():
+    x = np.arange(400) % 2
+    scores, trees = cv_lgbm(pd.DataFrame({"x": x}), pd.Series(x), {})
+    assert len(scores) == len(trees) == 5
+    assert scores.min() == pytest.approx(1.0)

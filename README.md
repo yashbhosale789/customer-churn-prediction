@@ -2,7 +2,7 @@
 
 > **Result (placeholder, not measured yet):** Top 20% by risk captures X% of churners (Y x lift).
 
-Status: imbalance comparison done, LightGBM next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
+Status: LightGBM trained, evaluation next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
 
 ## Business framing
 
@@ -21,7 +21,7 @@ The final model beats logistic regression on CV PR-AUC and reaches at least 2.0x
 | Majority class (baseline) | CV PR-AUC 0.265 | - |
 | Logistic regression | CV PR-AUC 0.662 | TBD |
 | CART tree | CV PR-AUC 0.618 | TBD |
-| Final | TBD | TBD |
+| Final (LightGBM) | CV PR-AUC 0.668 | TBD |
 
 Figures go here from `reports/figures/`.
 

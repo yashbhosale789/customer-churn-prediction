@@ -59,9 +59,9 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 **Concept:** Gradient boosting and early stopping  
 **Files:** `src/train.py`, `notebooks/03_modeling.ipynb`
 
-- [ ] Train LightGBM with early stopping on a validation fold.
-- [ ] Tune a few parameters.
-- [ ] Move training into `src/train.py`.
+- [x] Train LightGBM with early stopping on a validation fold.
+- [x] Tune a few parameters.
+- [x] Move training into `src/train.py`.
 
 **Done when:** `python -m src.train` runs and reports CV PR-AUC.  
 **Watch for:** Tuning on the test set.

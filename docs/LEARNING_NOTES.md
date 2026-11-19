@@ -24,6 +24,10 @@ Training set only (5,634 rows).
 
 ## Phase 4: Gradient boosting and early stopping
 
+1. Early stopping watches data held out from the training fold and stops adding trees when it stops improving. Watching the scoring fold instead would leak it into the model.
+2. Small trees did best (7 leaves, at least 100 rows per leaf).
+3. LightGBM (0.668) is only slightly ahead of logistic regression (0.662). A more complex model is not automatically much better.
+
 ## Phase 5: PR curves, lift, gain, calibration
 
 ## Phase 6: Cost-based decisions

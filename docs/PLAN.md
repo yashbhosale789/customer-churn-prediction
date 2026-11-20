@@ -71,9 +71,9 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 **Concept:** PR curves, lift, gain, calibration  
 **Files:** `src/evaluate.py`, `reports/figures/`
 
-- [ ] Implement `lift_at_k`.
-- [ ] Plot PR, lift, gain and calibration.
-- [ ] Run the test set once.
+- [x] Implement `lift_at_k`.
+- [x] Plot PR, lift, gain and calibration.
+- [x] Run the test set once.
 
 **Done when:** Lift test passes and the figures are saved.  
 **Watch for:** Re-tuning after seeing the test result.

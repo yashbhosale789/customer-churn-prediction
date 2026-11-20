@@ -8,8 +8,8 @@ Stratified 5-fold CV on the training set. A 20% stratified hold-out test set is 
 
 Tick each once verified:
 
-- [ ] `customerID` is not a feature.
-- [ ] Imputing, scaling, encoding and SMOTE are fitted inside each CV fold.
+- [x] `customerID` is not a feature.
+- [x] Imputing, scaling, encoding and SMOTE are fitted inside each CV fold.
 - [ ] No column records something that happens after the churn decision.
 
 ## Metric

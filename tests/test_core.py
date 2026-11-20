@@ -16,7 +16,6 @@ def test_clean_drops_id_and_handles_blank_total_charges():
     assert out["Churn"].tolist() == [0, 1]
 
 
-@pytest.mark.skip(reason="Enable in Phase 5: evaluate.lift_at_k")
 def test_lift_of_a_perfect_ranking():
     y = np.array([1, 1, 0, 0, 0, 0, 0, 0, 0, 0])
     assert lift_at_k(y, np.arange(10, 0, -1), k=0.2) == pytest.approx(5.0)

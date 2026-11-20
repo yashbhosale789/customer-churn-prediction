@@ -30,6 +30,10 @@ Training set only (5,634 rows).
 
 ## Phase 5: PR curves, lift, gain, calibration
 
+1. Contacting the riskiest 20% reaches 51% of churners, 2.54 times what random contact would reach.
+2. Test PR-AUC (0.654) is a little below CV (0.668). I did not change anything after seeing it.
+3. The calibration curve stays close to the diagonal, so a predicted 0.6 means roughly 60% churn. The cost calculation in Phase 6 depends on that.
+
 ## Phase 6: Cost-based decisions
 
 ## Phase 7: Explainability

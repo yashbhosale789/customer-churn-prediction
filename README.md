@@ -1,8 +1,8 @@
 # customer-churn-prediction
 
-> **Result (placeholder, not measured yet):** Top 20% by risk captures X% of churners (Y x lift).
+> **Result (held-out test set, 1,409 customers):** the top 20% by risk captures 51% of churners (2.54x lift).
 
-Status: LightGBM trained, evaluation next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
+Status: test set evaluated, contact threshold next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
 
 ## Business framing
 
@@ -23,7 +23,14 @@ The final model beats logistic regression on CV PR-AUC and reaches at least 2.0x
 | CART tree | CV PR-AUC 0.618 | TBD |
 | Final (LightGBM) | CV PR-AUC 0.668 | TBD |
 
-Figures go here from `reports/figures/`.
+Test set, run once:
+
+| Model | PR-AUC | ROC-AUC | Brier | Lift in top 20% | Churners captured in top 20% |
+|---|---|---|---|---|---|
+| Logistic regression | 0.634 | 0.842 | 0.138 | 2.48 | 50% |
+| LightGBM (final) | 0.654 | 0.847 | 0.135 | 2.54 | 51% |
+
+![PR, gain, lift and calibration curves](reports/figures/evaluation.png)
 
 ## How to reproduce
 
@@ -41,7 +48,14 @@ Data, features, validation, models. TBD.
 
 ## Key findings and limitations
 
-TBD. Include the leakage check from [docs/VALIDATION.md](docs/VALIDATION.md).
+- Both success criteria are met: LightGBM beats logistic regression on CV PR-AUC, and its top 20% lift is above 2.0.
+- The margin over logistic regression is small (0.668 against 0.662 in CV).
+
+Leakage check ([docs/VALIDATION.md](docs/VALIDATION.md)):
+
+- `customerID` is dropped before modelling.
+- Scaling, encoding and SMOTE are fitted on training folds only. The one fill (blank `TotalCharges` to 0) is a constant.
+- No column name suggests something recorded after the churn decision, but the data has no timestamps, so this cannot be verified.
 
 ## Next steps
 

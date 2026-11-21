@@ -36,6 +36,10 @@ Training set only (5,634 rows).
 
 ## Phase 6: Cost-based decisions
 
+1. Contacting someone pays off when churn probability x 30% x 500 exceeds 50, which is a probability above 0.333. The best threshold in the data was 0.35.
+2. Using 0.5 would leave money on the table: 10,117 against 12,141 per 1,000 customers.
+3. The answer depends on the assumed costs more than on the model.
+
 ## Phase 7: Explainability
 
 ## Phase 8: Presenting predictions

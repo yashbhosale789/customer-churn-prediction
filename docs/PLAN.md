@@ -83,8 +83,8 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 **Concept:** Cost-based decisions  
 **Files:** `notebooks/03_modeling.ipynb`, `docs/DECISIONS.md`
 
-- [ ] State offer cost and customer value.
-- [ ] Compute expected profit per threshold and pick the best.
+- [x] State offer cost and customer value.
+- [x] Compute expected profit per threshold and pick the best.
 
 **Done when:** Threshold and assumptions are in the README.  
 **Watch for:** Using 0.5 without a reason.

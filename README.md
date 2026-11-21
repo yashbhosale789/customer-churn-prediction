@@ -2,7 +2,7 @@
 
 > **Result (held-out test set, 1,409 customers):** the top 20% by risk captures 51% of churners (2.54x lift).
 
-Status: test set evaluated, contact threshold next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
+Status: threshold chosen, explainability next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
 
 ## Business framing
 
@@ -45,6 +45,21 @@ python -m src.evaluate
 ## Approach
 
 Data, features, validation, models. TBD.
+
+## Contact threshold
+
+**Contact customers whose predicted churn probability is 0.35 or higher.**
+
+Assumptions (placeholders, not real figures): an offer costs 50, keeping a customer is worth 500, and the offer retains 30% of would-be churners.
+
+On out-of-fold training predictions:
+
+| Threshold | Customers contacted | Churners reached | Expected profit per 1,000 customers |
+|---|---|---|---|
+| 0.35 (chosen) | 32% | 71% | 12,141 |
+| 0.50 | 20% | 51% | 10,117 |
+
+The threshold moves a lot with the assumptions: from 0.18 when the offer costs 25 to 0.76 when it costs 100. Replace the placeholders with real figures before using it.
 
 ## Key findings and limitations
 

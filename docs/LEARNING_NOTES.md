@@ -42,4 +42,8 @@ Training set only (5,634 rows).
 
 ## Phase 7: Explainability
 
+1. A SHAP value is how far one field moved one customer's prediction from the average, in log-odds.
+2. Contract, tenure and monthly charges matter most to this model.
+3. These are not causal effects. Fiber internet raising the score does not mean removing fiber would keep the customer.
+
 ## Phase 8: Presenting predictions

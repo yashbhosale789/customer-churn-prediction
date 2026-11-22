@@ -2,7 +2,7 @@
 
 > **Result (held-out test set, 1,409 customers):** the top 20% by risk captures 51% of churners (2.54x lift).
 
-Status: threshold chosen, explainability next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
+Status: explainability done, dashboard next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
 
 ## Business framing
 
@@ -60,6 +60,18 @@ On out-of-fold training predictions:
 | 0.50 | 20% | 51% | 10,117 |
 
 The threshold moves a lot with the assumptions: from 0.18 when the offer costs 25 to 0.76 when it costs 100. Replace the placeholders with real figures before using it.
+
+## What drives the predictions
+
+![SHAP summary](reports/figures/shap_summary.png)
+
+Contract type, tenure and monthly charges move predictions the most. This shows what the model relies on, not what causes churn.
+
+Three training customers:
+
+- **Highest risk (95%, churned):** in their first month, on a month-to-month contract, paying 93.55 a month for fiber internet with no online security or tech support. Everything points the same way. [Plot](reports/figures/shap_customer_high.png)
+- **At the threshold (35%, stayed):** the month-to-month contract and fiber internet raise the risk, while 32 months as a customer and paying by mailed check lower it. [Plot](reports/figures/shap_customer_threshold.png)
+- **Lowest risk (under 1%, stayed):** a two-year contract, 71 months as a customer and a bill of 19.80 a month. [Plot](reports/figures/shap_customer_low.png)
 
 ## Key findings and limitations
 

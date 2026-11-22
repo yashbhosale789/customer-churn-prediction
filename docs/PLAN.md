@@ -94,8 +94,8 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 **Concept:** Explainability  
 **Files:** `notebooks/03_modeling.ipynb`, `reports/figures/`
 
-- [ ] Save a summary plot.
-- [ ] Explain 3 individual customers in plain words.
+- [x] Save a summary plot.
+- [x] Explain 3 individual customers in plain words.
 
 **Done when:** Four figures saved.  
 **Watch for:** Reading SHAP values as causal effects.

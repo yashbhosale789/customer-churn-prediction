@@ -2,7 +2,7 @@
 
 > **Result (held-out test set, 1,409 customers):** the top 20% by risk captures 51% of churners (2.54x lift).
 
-Status: explainability done, dashboard next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
+Status: all phases done, final polish next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
 
 ## Business framing
 
@@ -40,6 +40,7 @@ Get the data first ([data/README.md](data/README.md)), then:
 pip install -r requirements.txt
 python -m src.train
 python -m src.evaluate
+python -m src.export
 ```
 
 ## Approach
@@ -72,6 +73,12 @@ Three training customers:
 - **Highest risk (95%, churned):** in their first month, on a month-to-month contract, paying 93.55 a month for fiber internet with no online security or tech support. Everything points the same way. [Plot](reports/figures/shap_customer_high.png)
 - **At the threshold (35%, stayed):** the month-to-month contract and fiber internet raise the risk, while 32 months as a customer and paying by mailed check lower it. [Plot](reports/figures/shap_customer_threshold.png)
 - **Lowest risk (under 1%, stayed):** a two-year contract, 71 months as a customer and a bill of 19.80 a month. [Plot](reports/figures/shap_customer_low.png)
+
+## Dashboard
+
+![Streamlit dashboard](reports/figures/dashboard.png)
+
+After `python -m src.export`, run `streamlit run app.py`. It runs locally, because the data is not in the repository.
 
 ## Key findings and limitations
 

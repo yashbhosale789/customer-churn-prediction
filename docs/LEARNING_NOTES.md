@@ -47,3 +47,7 @@ Training set only (5,634 rows).
 3. These are not causal effects. Fiber internet raising the score does not mean removing fiber would keep the customer.
 
 ## Phase 8: Presenting predictions
+
+1. The dashboard answers who to contact first, not how the model works.
+2. Every customer shown was scored by a model that did not train on them, so the churn rate per risk band is a fair check.
+3. High-risk customers churned at 58%, against 6% for low-risk ones.

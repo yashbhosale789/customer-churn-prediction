@@ -9,3 +9,4 @@ ruff==0.17.8
 lightgbm==4.7.0
 shap==0.54.1
 imbalanced-learn==0.14.2
+streamlit==1.69.0

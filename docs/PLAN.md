@@ -100,14 +100,14 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 **Done when:** Four figures saved.  
 **Watch for:** Reading SHAP values as causal effects.
 
-## Phase 8: Power BI dashboard
+## Phase 8: Streamlit dashboard
 
 **Concept:** Presenting predictions  
 **Files:** `reports/figures/`
 
-- [ ] Export predictions and segments to CSV under `data/`.
-- [ ] Build the dashboard (your step).
-- [ ] Screenshot it into the README.
+- [x] Export predictions and segments to CSV under `data/`.
+- [x] Build the dashboard (Streamlit, `app.py`).
+- [x] Screenshot it into the README.
 
 **Done when:** Screenshots appear in the README.
 
@@ -117,5 +117,5 @@ Tests marked `skip` in `tests/test_core.py` define what a function must do. Remo
 - [ ] Leakage check stated in the README
 - [ ] Seeds fixed, requirements pinned, no data in git
 - [ ] CI passes and no `skip` markers remain for finished work
-- [ ] Colab badge or small Streamlit demo
+- [x] Colab badge or small Streamlit demo
 - [ ] README polished (cap about 2 hours)

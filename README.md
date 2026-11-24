@@ -2,7 +2,7 @@
 
 > **Result (held-out test set, 1,409 customers):** the top 20% by risk captures 51% of churners (2.54x lift).
 
-Status: all phases done, final polish next. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
+Status: complete. Plan: [docs/PLAN.md](docs/PLAN.md). Docs: [docs/README.md](docs/README.md).
 
 ## Business framing
 
@@ -16,12 +16,12 @@ The final model beats logistic regression on CV PR-AUC and reaches at least 2.0x
 
 ## Results
 
-| Model or method | Main metric | Lift over baseline |
+| Model or method | Main metric | Lift in top 20% (CV) |
 |---|---|---|
-| Majority class (baseline) | CV PR-AUC 0.265 | - |
-| Logistic regression | CV PR-AUC 0.662 | TBD |
-| CART tree | CV PR-AUC 0.618 | TBD |
-| Final (LightGBM) | CV PR-AUC 0.668 | TBD |
+| Majority class (baseline) | CV PR-AUC 0.265 | 1.00 (no ranking) |
+| Logistic regression | CV PR-AUC 0.662 | 2.54 |
+| CART tree | CV PR-AUC 0.618 | 2.44 |
+| Final (LightGBM) | CV PR-AUC 0.668 | 2.54 |
 
 Test set, run once:
 
@@ -45,7 +45,10 @@ python -m src.export
 
 ## Approach
 
-Data, features, validation, models. TBD.
+- **Data:** IBM Telco Customer Churn sample, 7,043 customers, 26.5% churn in the training set.
+- **Features:** the original columns without `customerID`. Numbers are scaled and categories one-hot encoded.
+- **Validation:** 20% stratified test set held out from the start, used once for the final scores. Model choices use stratified 5-fold CV on the other 80%.
+- **Models:** majority class, logistic regression, CART tree and LightGBM with early stopping. Class weights and SMOTE were tried and did not improve PR-AUC.
 
 ## Contact threshold
 
@@ -83,7 +86,7 @@ After `python -m src.export`, run `streamlit run app.py`. It runs locally, becau
 ## Key findings and limitations
 
 - Both success criteria are met: LightGBM beats logistic regression on CV PR-AUC, and its top 20% lift is above 2.0.
-- The margin over logistic regression is small (0.668 against 0.662 in CV).
+- The margin over logistic regression is small (0.668 against 0.662 in CV), with the same top 20% lift in CV (2.54). Logistic regression would be a reasonable simpler choice.
 
 Leakage check ([docs/VALIDATION.md](docs/VALIDATION.md)):
 
@@ -93,4 +96,6 @@ Leakage check ([docs/VALIDATION.md](docs/VALIDATION.md)):
 
 ## Next steps
 
-TBD.
+- Replace the placeholder costs with real ones and recompute the threshold.
+- Run a controlled test of the retention offer, to learn whom it actually persuades.
+- Check the model on data from a later period.
